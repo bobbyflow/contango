@@ -56,3 +56,8 @@ next-env.d.ts
 .claude/local/
 .claude/sessions/
 .claude/worktrees/
+
+# secrets
+.env
+agent/.env
+.env.local

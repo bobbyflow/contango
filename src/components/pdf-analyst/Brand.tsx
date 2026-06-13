@@ -7,19 +7,30 @@
 // logo asset in public/brand/, rename the product, rewrite the hero copy.
 // Brand tints come from src/app/(pdf)/pdf-analyst.css (Seam #1).
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-import Image from "next/image";
 import Link from "next/link";
 
 export function Logo({ size = 22 }: { size?: number }) {
   return (
-    <Image
-      src="/brand/logo-full.svg"
-      alt="CopilotKit"
-      width={size * 5}
-      height={size}
-      priority
-      style={{ height: size, width: "auto" }}
-    />
+    <span className="inline-flex items-center gap-2" style={{ height: size }}>
+      <svg
+        width={size * 0.92}
+        height={size * 0.92}
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden
+      >
+        {/* futures-curve mark: rising bars, gold → green */}
+        <rect x="2" y="13" width="4" height="9" rx="1.2" fill="var(--lilac)" />
+        <rect x="9.8" y="8" width="4" height="14" rx="1.2" fill="var(--yellow)" />
+        <rect x="17.6" y="3" width="4" height="19" rx="1.2" fill="var(--mint)" />
+      </svg>
+      <span
+        className="mono font-semibold text-[var(--ink)]"
+        style={{ fontSize: size * 0.72, letterSpacing: "0.06em" }}
+      >
+        CONTANGO
+      </span>
+    </span>
   );
 }
 
@@ -30,9 +41,8 @@ export function SiteNav({
 }) {
   const links: Array<{ href: string; label: string; key: typeof active }> = [
     { href: "/", label: "Overview", key: "home" },
-    { href: "/fixed", label: "Fixed schema", key: "fixed" },
-    { href: "/dynamic", label: "Dynamic schema", key: "dynamic" },
-    { href: "/catalog", label: "Catalog", key: "catalog" },
+    { href: "/fixed", label: "Live Desk", key: "fixed" },
+    { href: "/dynamic", label: "Ask", key: "dynamic" },
   ];
   return (
     <header className="shrink-0 border-b border-[var(--line)] bg-[var(--surface)]">
@@ -58,14 +68,6 @@ export function SiteNav({
               {l.label}
             </Link>
           ))}
-          <a
-            href="https://docs.copilotkit.ai"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-2 px-3 py-1.5 rounded-lg text-[13.5px] text-[var(--muted)] hover:text-[var(--ink)]"
-          >
-            Docs ↗
-          </a>
         </nav>
       </div>
     </header>
@@ -129,7 +131,7 @@ export function WorkspaceHeader({
         </span>
         <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-[var(--line)] bg-[var(--surface)] text-[10.5px] uppercase tracking-[0.12em] mono text-[var(--muted)]">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--lilac)]" />
-          agent: {agentId}
+          {agentId}
         </span>
         <div className="ml-auto flex items-center gap-3">{status}</div>
       </div>

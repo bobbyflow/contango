@@ -22,7 +22,9 @@ const ThemeContext = createContext<{
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("system");
+  // Contango ships dark by default — a trading-terminal aesthetic. The toggle
+  // still works, but the demo opens on the dark desk.
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const root = document.documentElement;

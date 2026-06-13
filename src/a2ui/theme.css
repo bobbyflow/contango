@@ -9,18 +9,18 @@
    src/app/(pdf)/pdf-analyst.css. `pnpm theme:reset` reverts both.
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 .a2ui-surface {
-  --background: #fafafc;
-  --foreground: #010507;
-  --card: #ffffff;
-  --primary: #010507;
-  --primary-foreground: #ffffff;
-  --border: #dbdbe5;
-  --input: #dbdbe5;
-  --muted: #f0f0f4;
-  --muted-foreground: #57575b;
-  --accent: #bec2ff;
-  --accent-foreground: #010507;
-  --radius: 14px;
+  --background: #0e1116;
+  --foreground: #e8ecf1;
+  --card: #14171c;
+  --primary: #e8b14c;
+  --primary-foreground: #0a0c0f;
+  --border: #242b34;
+  --input: #242b34;
+  --muted: #1a1e24;
+  --muted-foreground: #98a1ae;
+  --accent: #38d9a9;
+  --accent-foreground: #0a0c0f;
+  --radius: 12px;
 
   font-family:
     var(--font-plus-jakarta),

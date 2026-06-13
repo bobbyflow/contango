@@ -39,7 +39,7 @@ export default function FixedPage() {
                   {loaded.filename}
                 </span>
                 <span className="text-[11px] text-[var(--ink)] ml-auto">
-                  {loaded.pages} pg · {Math.round(loaded.chars / 1000)}k chars
+                  {loaded.pages} pg
                 </span>
               </div>
             )}
@@ -79,9 +79,8 @@ export default function FixedPage() {
                 }}
                 labels={{
                   chatInputPlaceholder:
-                    "Attach a PDF (📎), then ask to render the dashboard…",
-                  welcomeMessageText:
-                    "Attach a PDF using the 📎 button, then ask: “Render the dashboard.”",
+                    "Attach a research note, then ask to pressure-test it",
+                  welcomeMessageText: "Attach a research note to begin.",
                 }}
               />
             </div>
@@ -92,11 +91,11 @@ export default function FixedPage() {
             channel={AGENT_ID}
             emptyState={
               <CanvasEmptyState
-                title="Canvas is empty"
-                subtitle="Attach a PDF in the chat (📎 in the input toolbar) and ask the agent to render the dashboard. The rendered A2UI surface will fill this canvas."
+                title="Live Desk"
+                subtitle="Attach a research note and ask to pressure-test it against the live market. The desk pulls the live spot price plus today's headlines and paints the dashboard here."
                 hint={
                   <span className="mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink)]">
-                    try: “Render the dashboard.”
+                    try: “Pressure-test this against the live market.”
                   </span>
                 }
               />

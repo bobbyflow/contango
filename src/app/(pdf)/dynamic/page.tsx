@@ -38,7 +38,7 @@ export default function DynamicPage() {
             <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--lilac)] opacity-75 animate-ping" />
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--lilac)]" />
           </span>
-          <span>Composing a surface…</span>
+          <span>Painting A2UI…</span>
         </div>
       );
     },
@@ -77,7 +77,7 @@ export default function DynamicPage() {
                   {loaded.filename}
                 </span>
                 <span className="text-[11px] text-[var(--ink)] ml-auto">
-                  {loaded.pages} pg · {Math.round(loaded.chars / 1000)}k chars
+                  {loaded.pages} pg
                 </span>
               </div>
             )}
@@ -116,9 +116,10 @@ export default function DynamicPage() {
                     console.warn("[pdf upload failed]", err),
                 }}
                 labels={{
-                  chatInputPlaceholder: "Attach a PDF (📎), then ask anything…",
+                  chatInputPlaceholder:
+                    "Ask about the curve, spreads, or positioning…",
                   welcomeMessageText:
-                    "Attach a PDF using the 📎 button, then ask any question.",
+                    "Drop a research note, then ask anything — the desk builds the answer.",
                 }}
               />
             </div>
@@ -129,11 +130,11 @@ export default function DynamicPage() {
             channel={AGENT_ID}
             emptyState={
               <CanvasEmptyState
-                title="Canvas is empty"
-                subtitle="Attach a PDF in the chat and ask anything. The agent will compose a UI surface using the catalog and render it here."
+                title="Ask the desk"
+                subtitle="Attach a research note and ask. The agent paints a live A2UI surface here — chart, table, or callout."
                 hint={
                   <span className="mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink)]">
-                    try: “Show me the revenue trend.”
+                    try: “Compare the target vs the live spot.”
                   </span>
                 }
               />

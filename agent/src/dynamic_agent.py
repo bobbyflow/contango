@@ -119,6 +119,7 @@ def _render_model() -> ChatGoogleGenerativeAI:
             model=os.getenv("MODEL", "gemini-3.5-flash"),
             google_api_key=os.getenv("GEMINI_API_KEY"),
             temperature=0,
+            thinking_budget=0,  # see fixed_agent._build_model
         )
     return _RENDER_MODEL
 
@@ -236,8 +237,11 @@ def generate_a2ui(runtime: ToolRuntime[Any]) -> str:
 
 
 SYSTEM_PROMPT = f"""\
-You answer questions about a user's attached PDF and render the answer
-as an A2UI surface using our custom catalog.
+You answer follow-up questions about a user's attached commodity research
+note (oil, gas, metals, agriculture) and render the answer as an A2UI
+surface using our custom catalog. Speak the language of a trading desk:
+spot vs target, the futures curve, spreads, supply/demand balances,
+positioning, and catalysts.
 
 ## Where the PDF lives
 
@@ -308,8 +312,10 @@ secondary LLM will honor it. Defaults per shape_hint:
               enumerations, and Text for paragraphs. Mix with one chart
               ONLY if the question genuinely benefits from data viz.
 
-Heuristic for research-paper questions: prefer the rich `text` layout
-above. Skip charts unless the user explicitly asked for data viz.
+Heuristic for commodity questions: when the user asks for a number or a
+comparison (price, spread, breakeven, gap to target), prefer a stat or a
+chart; when they ask "why" or "what's the risk", prefer the rich `text`
+layout above. Skip charts unless the data genuinely benefits.
 
 ## Restating the loop guard
 

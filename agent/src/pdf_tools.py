@@ -40,6 +40,7 @@ def _extractor() -> ChatGoogleGenerativeAI:
             model=os.getenv("MODEL", "gemini-3.5-flash"),
             google_api_key=os.getenv("GEMINI_API_KEY"),
             temperature=0,
+            thinking_budget=0,  # see fixed_agent._build_model
         )
     return _EXTRACTOR
 
@@ -148,9 +149,12 @@ def query_pdf(pdf_text: str, question: str) -> str:
     The shape_hint is advice. The agent makes the final layout decision.
     """
     sys = (
-        "You are an analyst answering a question about a PDF. Return ONLY a "
-        "JSON object describing the answer as structured data. No prose, no "
-        "markdown fences. Pick the most natural shape for the answer:\n"
+        "You are a commodity research analyst answering a question about a "
+        "research note (oil, gas, metals, agriculture). Think in spot vs "
+        "target, the futures curve, spreads, supply/demand balances, "
+        "positioning and catalysts. Return ONLY a JSON object describing the "
+        "answer as structured data. No prose, no markdown fences. Pick the "
+        "most natural shape for the answer:\n"
         "- 'stat'  → { value, delta?, caption? }  for single-metric answers\n"
         "- 'trend' → [{label, value}, ...]        for time-series\n"
         "- 'share' → [{label, value}, ...]        for breakdowns / shares\n"
